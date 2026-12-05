@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Geothermal Thermal Efficiency (%) vs. Resource Temperature (°F)</title>
+  <script src="https://plot.ly"></script>
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #ffffff;
+    }
+    #chart {
+      width: 100%;
+      height: 100vh;
+      min-height: 450px;
+    }
+  </style>
+</head>
+<body>
+  <div id="chart"></div>
+
+  <script>
+    const tempF = [176, 212, 248, 302, 356, 392, 482, 572, 662, 705.2, 752, 842, 932];
+    const carnotPct = [15.6, 20.1, 24.2, 29.5, 34.2, 37.0, 43.0, 48.0, 52.2, 53.9, 55.7, 58.8, 61.4];
+    const netEffPct = [5.0, 7.0, 9.0, 11.5, 14.0, 15.5, 19.0, 22.0, 25.5, 28.0, 31.0, 36.0, 40.0];
+
+    const traceCarnot = {
+      x: tempF,
+      y: carnotPct,
+      mode: 'lines+markers',
+      name: 'Ideal Carnot Limit (77°F Sink)',
+      line: { color: '#64748b', width: 2.5, dash: 'dash' },
+      marker: { size: 6 },
+      hovertemplate: '<b>Temp:</b> %{x}°F<br><b>Carnot Limit:</b> %{y}%<extra></extra>'
+    };
+
+    const traceActual = {
+      x: tempF,
+      y: netEffPct,
+      mode: 'lines+markers',
+      name: 'Typical Net Thermal Efficiency',
+      line: { color: '#0284c7', width: 3 },
+      marker: { size: 7 },
+      hovertemplate: '<b>Temp:</b> %{x}°F<br><b>Net Efficiency:</b> %{y}%<extra></extra>'
+    };
+
+    const layout = {
+      title: {
+        text: 'Geothermal Thermal Efficiency (%) vs. Resource Temperature (°F)',
+        font: { size: 18, color: '#0f172a' }
+      },
+      xaxis: {
+        title: 'Resource Temperature (°F)',
+        range: [160, 950],
+        gridcolor: '#e2e8f0',
+        zeroline: false
+      },
+      yaxis: {
+        title: 'Thermal Efficiency (%)',
+        range: [0, 70],
+        gridcolor: '#e2e8f0',
+        zeroline: false
+      },
+      shapes: [
+        // Shaded superhot background zone (705.2°F to 932°F)
+        {
+          type: 'rect',
+          xref: 'x',
+          yref: 'paper',
+          x0: 705.2,
+          x1: 932,
+          y0: 0,
+          y1: 1,
+          fillcolor: 'rgba(251, 146, 60, 0.16)',
+          line: { width: 0 },
+          layer: 'below'
+        },
+        // Red dashed supercritical threshold line at 705.2°F
+        {
+          type: 'line',
+          xref: 'x',
+          yref: 'paper',
+          x0: 705.2,
+          x1: 705.2,
+          y0: 0,
+          y1: 1,
+          line: { color: '#dc2626', width: 2.5, dash: 'dash' }
+        }
+      ],
+      annotations: [
+        {
+          x: 705.2,
+          y: 66,
+          xref: 'x',
+          yref: 'y',
+          text: '<b>Supercritical Threshold (705.2°F)</b>',
+          showarrow: false,
+          xanchor: 'right',
+          xshift: -8,
+          font: { color: '#dc2626', size: 12 }
+        },
+        {
+          x: 818.6,
+          y: 66,
+          xref: 'x',
+          yref: 'y',
+          text: '<b>Superhot Regime (>705°F)</b>',
+          showarrow: false,
+          font: { color: '#c2410c', size: 12 }
+        },
+        {
+          x: 176, y: 5.0,
+          text: 'Low-Temp Binary (5%)',
+          showarrow: true, arrowhead: 2, ax: 45, ay: -25,
+          font: { size: 11, color: '#0f172a' }
+        },
+        {
+          x: 482, y: 19.0,
+          text: 'Flash / Dry Steam (19%)',
+          showarrow: true, arrowhead: 2, ax: 0, ay: -30,
+          font: { size: 11, color: '#0f172a' }
+        },
+        {
+          x: 705.2, y: 28.0,
+          text: 'Supercritical Onset (28%)',
+          showarrow: true, arrowhead: 2, ax: -55, ay: -25,
+          font: { size: 11, color: '#0f172a' }
+        },
+        {
+          x: 932, y: 40.0,
+          text: 'Superhot Rock (40%)',
+          showarrow: true, arrowhead: 2, ax: -45, ay: -25,
+          font: { size: 11, color: '#0f172a' }
+        }
+      ],
+      legend: {
+        orientation: 'h',
+        y: -0.18,
+        x: 0.5,
+        xanchor: 'center'
+      },
+      margin: { t: 60, r: 30, b: 80, l: 60 },
+      hovermode: 'closest'
+    };
+
+    Plotly.newPlot('chart', [traceCarnot, traceActual], layout, {
+      responsive: true,
+      displaylogo: false
+    });
+  </script>
+</body>
+</html>
