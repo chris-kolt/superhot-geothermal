@@ -54,8 +54,18 @@
         text: 'Geothermal Thermal Efficiency (%) vs. Resource Temperature (°F)',
         font: { size: 18, color: '#0f172a' }
       },
-      xaxis: { title: 'Resource Temperature (°F)', range: [150, 960], ... },
-      yaxis: { title: 'Thermal Efficiency (%)', range: [0, 70], ... },
+      xaxis: {
+        title: 'Resource Temperature (°F)',
+        range: [150, 960],
+        gridcolor: '#e2e8f0',
+        zeroline: false
+      },
+      yaxis: {
+        title: 'Thermal Efficiency (%)',
+        range: [0, 70],
+        gridcolor: '#e2e8f0',
+        zeroline: false
+      },
       shapes: [
         {
           type: 'rect',
